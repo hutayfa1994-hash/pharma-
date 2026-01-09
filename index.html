@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>نظام الأرشفة الصيدلاني</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="background"></div>
+  <h1 class="title">⚕️ نظام الأرشفة الصيدلاني</h1>
+
+  <!-- شاشة تسجيل الدخول -->
+  <div id="loginCard" class="card">
+    <div class="icon-header">💊 🧴 ⚕️</div>
+    <h2>🔑 تسجيل الدخول</h2>
+    <input type="text" id="username" placeholder="اسم المستخدم">
+    <input type="password" id="password" placeholder="كلمة المرور">
+    <button id="loginBtn">🚀 دخول</button>
+    <p id="loginStatus" class="notification"></p>
+  </div>
+
+  <!-- القائمة الرئيسية -->
+  <div id="mainMenu" class="card" style="display:none;">
+    <h2>القائمة الرئيسية</h2>
+    <div class="menu-icons">
+      <div class="icon green" onclick="showSection('addSection')">📝 إدخال بيانات</div>
+      <div class="icon blue" onclick="showSection('searchSection')">🔍 البحث داخل الأرشيف</div>
+    </div>
+  </div>
+
+  <!-- إدخال بيانات -->
+  <div id="addSection" class="card" style="display:none;">
+    <h2>📝 إضافة سجل جديد</h2>
+    <form id="addForm">
+      <label>نوع السجل:</label>
+      <select id="type" required>
+        <option value="إخراج مخزني">إخراج مخزني</option>
+        <option value="إدخال مخزني">إدخال مخزني</option>
+        <option value="كتب موقوفة">كتب موقوفة</option>
+        <option value="مناقلات داخلية">مناقلات داخلية</option>
+        <option value="مناقلات خارجية">مناقلات خارجية</option>
+        <option value="أدوية قريبة النفاذ">أدوية قريبة النفاذ</option>
+        <option value="أدوية منتهية الصلاحية">أدوية منتهية الصلاحية</option>
+        <option value="التعميمات">التعميمات</option>
+        <option value="كتب قسم الصيدلة">كتب قسم الصيدلة</option>
+        <option value="الأوامر الإدارية">الأوامر الإدارية</option>
+      </select>
+
+      <label>📷 اختر صورة:</label>
+      <input type="file" id="imageInput" accept="image/*" capture="environment" required>
+
+      <button type="submit">💾 إضافة</button>
+    </form>
+    <p id="status" class="notification"></p>
+  </div>
+
+  <!-- البحث -->
+  <div id="searchSection" class="card" style="display:none;">
+    <h2>🔍 بحث داخل الأرشيف</h2>
+    <h3>بحث بصورة</h3>
+    <input type="file" id="searchImage" accept="image/*" capture="environment">
+    <button id="searchByImage">بحث</button>
+
+    <h3>بحث بالنص</h3>
+    <input type="text" id="searchText" placeholder="أدخل التاريخ ورقم الكتاب">
+    <button id="searchByText">بحث</button>
+
+    <div id="searchResult" class="notification"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
